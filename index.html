@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🎀 Feliz Cumpleaños Aleja 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --pink1:#ff85b3;
+    --pink2:#ffb3cc;
+    --pink3:#ffd6e7;
+    --pink4:#fff0f5;
+    --pink5:#ffe0ee;
+    --red:#ff4d88;
+    --lilac:#e8b4ff;
+    --yellow:#fff4b8;
+    --white:#ffffff;
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--pink4);
+    font-family:'Nunito',sans-serif;
+    overflow-x:hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🌸%3C/text%3E%3C/svg%3E"), auto;
+  }
+
+  /* ===== FLOATING HEARTS BG ===== */
+  #hearts-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+  .float-heart{
+    position:absolute;bottom:-60px;
+    font-size:22px;
+    animation:floatUp linear infinite;
+    opacity:0.7;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(-15deg);opacity:0.7;}
+    100%{transform:translateY(-110vh) rotate(15deg);opacity:0;}
+  }
+
+  /* ===== MAIN WRAPPER ===== */
+  .page{position:relative;z-index:1;}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:40px 20px;
+    background: linear-gradient(160deg, #fff0f7 0%, #ffe4f0 50%, #ffd1e8 100%);
+  }
+  .hero-kittys{display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap;justify-content:center;}
+  .kitty-svg{width:64px;height:64px;animation:bounce 1.5s ease-in-out infinite;}
+  .kitty-svg:nth-child(2){animation-delay:0.3s;}
+  .kitty-svg:nth-child(3){animation-delay:0.6s;}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+  .hero h1{
+    font-family:'Pacifico',cursive;
+    font-size:clamp(2.2rem,8vw,4rem);
+    color:var(--red);
+    text-shadow: 3px 3px 0 var(--pink2), 5px 5px 0 #ffb3cc88;
+    line-height:1.2;margin-bottom:8px;
+  }
+  .hero h2{
+    font-family:'Pacifico',cursive;
+    font-size:clamp(1.1rem,4vw,1.8rem);
+    color:var(--pink1);
+    margin-bottom:18px;
+  }
+  .hero-msg{
+    font-size:1rem;color:#c75989;
+    background:white;border-radius:20px;
+    padding:14px 22px;max-width:340px;
+    box-shadow:0 4px 20px #ffb3cc66;
+    line-height:1.6;margin-bottom:24px;
+  }
+  .scroll-hint{
+    font-size:0.85rem;color:var(--pink1);
+    animation:pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+  /* ===== SECTIONS ===== */
+  .section{
+    padding:50px 20px 40px;
+    display:flex;flex-direction:column;align-items:center;
+    text-align:center;
+  }
+  .section-title{
+    font-family:'Pacifico',cursive;
+    font-size:clamp(1.4rem,5vw,2.2rem);
+    color:var(--red);
+    margin-bottom:8px;
+  }
+  .section-sub{font-size:0.95rem;color:#c75989;margin-bottom:24px;}
+
+  /* ===== GAME: POP BALLOONS ===== */
+  #game-section{background:linear-gradient(160deg,#fff0fb,#fce4f7);}
+  #game-area{
+    width:100%;max-width:380px;height:420px;
+    position:relative;
+    background:white;border-radius:28px;
+    box-shadow:0 6px 30px #ffb3cc55;
+    overflow:hidden;margin-bottom:16px;
+  }
+  #score-bar{
+    display:flex;justify-content:space-between;align-items:center;
+    width:100%;max-width:380px;
+    padding:10px 16px;
+    background:white;border-radius:16px;
+    box-shadow:0 3px 14px #ffb3cc44;
+    margin-bottom:12px;font-size:1rem;font-weight:700;color:#c75989;
+  }
+  #score-bar span{font-size:1.3rem;}
+  .balloon{
+    position:absolute;
+    width:54px;height:66px;
+    cursor:pointer;
+    user-select:none;
+    animation:riseUp linear forwards;
+    display:flex;flex-direction:column;align-items:center;
+  }
+  @keyframes riseUp{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-460px);}
+  }
+  .balloon svg{width:54px;height:66px;filter:drop-shadow(0 2px 6px #ffb3cc88);}
+  .balloon .str{
+    width:1px;height:30px;
+    background:linear-gradient(#aaa,#ddd);
+    margin-top:-2px;
+  }
+  .balloon.pop{animation:popAnim 0.35s ease-out forwards!important;}
+  @keyframes popAnim{
+    0%{transform:scale(1);}50%{transform:scale(1.4);}100%{transform:scale(0);opacity:0;}
+  }
+  #game-msg{
+    font-family:'Pacifico',cursive;
+    font-size:1.1rem;color:var(--red);
+    min-height:28px;
+    animation:msgPop 0.3s ease-out;
+  }
+  @keyframes msgPop{0%{transform:scale(0.7);}100%{transform:scale(1);}}
+  #start-btn{
+    background:linear-gradient(135deg,#ff85b3,#ff4d88);
+    color:white;border:none;border-radius:50px;
+    padding:14px 36px;font-family:'Nunito',sans-serif;
+    font-size:1.1rem;font-weight:900;
+    cursor:pointer;box-shadow:0 5px 20px #ff4d8866;
+    transition:transform 0.15s,box-shadow 0.15s;
+    margin-top:8px;
+  }
+  #start-btn:active{transform:scale(0.96);box-shadow:0 2px 10px #ff4d8866;}
+
+  /* ===== MESSAGES SCROLL ===== */
+  #messages-section{background:linear-gradient(160deg,#fff5fb,#ffe8f4);}
+  .msg-cards{display:flex;flex-direction:column;gap:16px;width:100%;max-width:380px;}
+  .msg-card{
+    background:white;border-radius:20px;
+    padding:18px 20px;
+    box-shadow:0 4px 18px #ffb3cc44;
+    text-align:left;
+    transform:translateX(60px);opacity:0;
+    transition:transform 0.5s ease,opacity 0.5s ease;
+  }
+  .msg-card.visible{transform:translateX(0);opacity:1;}
+  .msg-card .card-emoji{font-size:1.8rem;margin-bottom:6px;}
+  .msg-card p{font-size:0.95rem;color:#b05070;line-height:1.6;}
+  .msg-card strong{color:var(--red);font-size:1rem;}
+
+  /* ===== CATCH THE KITTY MINI GAME ===== */
+  #catch-section{background:linear-gradient(160deg,#fce8ff,#f8d6f0);}
+  #catch-area{
+    width:100%;max-width:380px;height:300px;
+    background:white;border-radius:28px;
+    box-shadow:0 6px 30px #e8b4ff55;
+    position:relative;overflow:hidden;margin-bottom:12px;
+  }
+  #catch-kitty{
+    position:absolute;font-size:2.6rem;
+    cursor:pointer;user-select:none;
+    transition:none;
+  }
+  #catch-kitty:hover{transform:scale(1.2);}
+  #catch-score{font-size:1rem;font-weight:700;color:#9b4dc2;margin-bottom:8px;}
+  #catch-msg{font-family:'Pacifico',cursive;font-size:1rem;color:var(--red);min-height:26px;}
+
+  /* ===== WISH WELL ===== */
+  #wish-section{background:linear-gradient(160deg,#fff0f7,#fce4f7);}
+  #wish-box{width:100%;max-width:380px;}
+  #wish-input{
+    width:100%;border:2px solid var(--pink2);
+    border-radius:16px;padding:14px 16px;
+    font-family:'Nunito',sans-serif;font-size:0.95rem;
+    color:#c75989;background:white;
+    outline:none;resize:none;
+    box-shadow:0 3px 14px #ffb3cc33;
+    transition:border-color 0.2s;
+  }
+  #wish-input:focus{border-color:var(--pink1);}
+  #wish-btn{
+    background:linear-gradient(135deg,#e8b4ff,#c77dff);
+    color:white;border:none;border-radius:50px;
+    padding:12px 30px;margin-top:10px;
+    font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;
+    cursor:pointer;box-shadow:0 4px 18px #c77dff55;
+    transition:transform 0.15s;
+  }
+  #wish-btn:active{transform:scale(0.96);}
+  #wish-display{
+    margin-top:14px;display:flex;flex-direction:column;gap:10px;
+    width:100%;max-width:380px;
+  }
+  .wish-bubble{
+    background:white;border-radius:18px;padding:12px 16px;
+    font-size:0.9rem;color:#b05070;
+    box-shadow:0 3px 12px #ffb3cc44;
+    display:flex;gap:10px;align-items:flex-start;
+    animation:popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  @keyframes popIn{0%{transform:scale(0.5);opacity:0;}100%{transform:scale(1);opacity:1;}}
+
+  /* ===== COUNTDOWN SECTION ===== */
+  #count-section{background:linear-gradient(160deg,#fff5fb,#ffe0f0);}
+  #kitty-big{font-size:100px;line-height:1;margin-bottom:10px;animation:wiggle 2s ease-in-out infinite;}
+  @keyframes wiggle{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+  .birthday-text{
+    font-family:'Pacifico',cursive;
+    font-size:clamp(1.8rem,7vw,3rem);
+    color:var(--red);
+    text-shadow:2px 2px 0 var(--pink2);
+    line-height:1.3;margin-bottom:16px;
+  }
+  .confetti-btn{
+    background:linear-gradient(135deg,#ff85b3,#ff4d88);
+    color:white;border:none;border-radius:50px;
+    padding:14px 32px;
+    font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;
+    cursor:pointer;box-shadow:0 5px 20px #ff4d8866;
+    transition:transform 0.15s;
+  }
+  .confetti-btn:active{transform:scale(0.95);}
+  #confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding:30px 20px;text-align:center;
+    background:linear-gradient(160deg,#ffe0ee,#ffb3cc);
+  }
+  footer p{font-family:'Pacifico',cursive;font-size:1.1rem;color:white;
+    text-shadow:1px 2px 0 #ff4d8888;}
+  footer small{display:block;color:#fff;opacity:0.75;margin-top:6px;font-size:0.8rem;}
+
+  /* stars decoration */
+  .stars{
+    display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
+    margin-bottom:20px;
+  }
+  .star{font-size:1.4rem;animation:spin 3s linear infinite;}
+  .star:nth-child(2){animation-delay:0.4s;animation-duration:4s;}
+  .star:nth-child(3){animation-delay:0.8s;animation-duration:2.5s;}
+  @keyframes spin{0%,100%{transform:rotate(0deg) scale(1);}50%{transform:rotate(180deg) scale(1.2);}}
+
+  .divider{width:80%;max-width:300px;height:2px;
+    background:linear-gradient(90deg,transparent,var(--pink2),transparent);
+    margin:0 auto 30px;}
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div id="hearts-bg"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="page">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-kittys">
+      <!-- Hello Kitty SVG 1 -->
+      <svg class="kitty-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="40" cy="42" rx="28" ry="30" fill="#fff" stroke="#ffb3cc" stroke-width="2"/>
+        <ellipse cx="40" cy="38" rx="26" ry="26" fill="#fff" stroke="#ffb3cc" stroke-width="2"/>
+        <!-- ears -->
+        <polygon points="16,18 10,4 24,10" fill="#fff" stroke="#ffb3cc" stroke-width="2"/>
+        <polygon points="64,18 70,4 56,10" fill="#fff" stroke="#ffb3cc" stroke-width="2"/>
+        <!-- bow -->
+        <ellipse cx="59" cy="16" rx="8" ry="5" fill="#ff85b3" opacity="0.9" transform="rotate(-20,59,16)"/>
+        <ellipse cx="67" cy="12" rx="7" ry="4.5" fill="#ff85b3" opacity="0.9" transform="rotate(10,67,12)"/>
+        <circle cx="63" cy="14" r="3" fill="#ff4d88"/>
+        <!-- eyes -->
+        <ellipse cx="32" cy="34" rx="4" ry="4.5" fill="#333"/>
+        <ellipse cx="48" cy="34" rx="4" ry="4.5" fill="#333"/>
+        <circle cx="34" cy="32" r="1.5" fill="white"/>
+        <circle cx="50" cy="32" r="1.5" fill="white"/>
+        <!-- nose -->
+        <ellipse cx="40" cy="40" rx="3" ry="2" fill="#ff85b3"/>
+        <!-- whiskers -->
+        <line x1="14" y1="39" x2="34" y2="41" stroke="#ccc" stroke-width="1.2"/>
+        <line x1="14" y1="43" x2="34" y2="43" stroke="#ccc" stroke-width="1.2"/>
+        <line x1="46" y1="41" x2="66" y2="39" stroke="#ccc" stroke-width="1.2"/>
+        <line x1="46" y1="43" x2="66" y2="43" stroke="#ccc" stroke-width="1.2"/>
+        <!-- body -->
+        <rect x="25" y="62" width="30" height="14" rx="7" fill="#fff" stroke="#ffb3cc" stroke-width="1.5"/>
+        <rect x="23" y="68" width="10" height="8" rx="5" fill="#fff" stroke="#ffb3cc" stroke-width="1.5"/>
+        <rect x="47" y="68" width="10" height="8" rx="5" fill="#fff" stroke="#ffb3cc" stroke-width="1.5"/>
+      </svg>
+      <!-- Hello Kitty SVG 2 with heart bow -->
+      <svg class="kitty-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="40" cy="42" rx="28" ry="30" fill="#fce4f7" stroke="#e8b4ff" stroke-width="2"/>
+        <ellipse cx="40" cy="38" rx="26" ry="26" fill="#fce4f7" stroke="#e8b4ff" stroke-width="2"/>
+        <polygon points="16,18 10,4 24,10" fill="#fce4f7" stroke="#e8b4ff" stroke-width="2"/>
+        <polygon points="64,18 70,4 56,10" fill="#fce4f7" stroke="#e8b4ff" stroke-width="2"/>
+        <ellipse cx="59" cy="16" rx="8" ry="5" fill="#e8b4ff" opacity="0.9" transform="rotate(-20,59,16)"/>
+        <ellipse cx="67" cy="12" rx="7" ry="4.5" fill="#e8b4ff" opacity="0.9" transform="rotate(10,67,12)"/>
+        <circle cx="63" cy="14" r="3" fill="#c77dff"/>
+        <ellipse cx="32" cy="34" rx="4" ry="4.5" fill="#333"/>
+        <ellipse cx="48" cy="34" rx="4" ry="4.5" fill="#333"/>
+        <circle cx="34" cy="32" r="1.5" fill="white"/>
+        <circle cx="50" cy="32" r="1.5" fill="white"/>
+        <ellipse cx="40" cy="40" rx="3" ry="2" fill="#e8b4ff"/>
+        <line x1="14" y1="39" x2="34" y2="41" stroke="#ddc" stroke-width="1.2"/>
+        <line x1="14" y1="43" x2="34" y2="43" stroke="#ddc" stroke-width="1.2"/>
+        <line x1="46" y1="41" x2="66" y2="39" stroke="#ddc" stroke-width="1.2"/>
+        <line x1="46" y1="43" x2="66" y2="43" stroke="#ddc" stroke-width="1.2"/>
+        <rect x="25" y="62" width="30" height="14" rx="7" fill="#fce4f7" stroke="#e8b4ff" stroke-width="1.5"/>
+        <rect x="23" y="68" width="10" height="8" rx="5" fill="#fce4f7" stroke="#e8b4ff" stroke-width="1.5"/>
+        <rect x="47" y="68" width="10" height="8" rx="5" fill="#fce4f7" stroke="#e8b4ff" stroke-width="1.5"/>
+      </svg>
+      <!-- Hello Kitty SVG 3 with star bow -->
+      <svg class="kitty-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="40" cy="42" rx="28" ry="30" fill="#fff0f7" stroke="#ffb3cc" stroke-width="2"/>
+        <ellipse cx="40" cy="38" rx="26" ry="26" fill="#fff0f7" stroke="#ffb3cc" stroke-width="2"/>
+        <polygon points="16,18 10,4 24,10" fill="#fff0f7" stroke="#ffb3cc" stroke-width="2"/>
+        <polygon points="64,18 70,4 56,10" fill="#fff0f7" stroke="#ffb3cc" stroke-width="2"/>
+        <ellipse cx="59" cy="16" rx="8" ry="5" fill="#ffb3cc" opacity="0.9" transform="rotate(-20,59,16)"/>
+        <ellipse cx="67" cy="12" rx="7" ry="4.5" fill="#ffb3cc" opacity="0.9" transform="rotate(10,67,12)"/>
+        <circle cx="63" cy="14" r="3" fill="#ff85b3"/>
+        <ellipse cx="32" cy="34" rx="4" ry="4.5" fill="#333"/>
+        <ellipse cx="48" cy="34" rx="4" ry="4.5" fill="#333"/>
+        <circle cx="34" cy="32" r="1.5" fill="white"/>
+        <circle cx="50" cy="32" r="1.5" fill="white"/>
+        <ellipse cx="40" cy="40" rx="3" ry="2" fill="#ffb3cc"/>
+        <line x1="14" y1="39" x2="34" y2="41" stroke="#ccc" stroke-width="1.2"/>
+        <line x1="14" y1="43" x2="34" y2="43" stroke="#ccc" stroke-width="1.2"/>
+        <line x1="46" y1="41" x2="66" y2="39" stroke="#ccc" stroke-width="1.2"/>
+        <line x1="46" y1="43" x2="66" y2="43" stroke="#ccc" stroke-width="1.2"/>
+        <rect x="25" y="62" width="30" height="14" rx="7" fill="#fff0f7" stroke="#ffb3cc" stroke-width="1.5"/>
+        <rect x="23" y="68" width="10" height="8" rx="5" fill="#fff0f7" stroke="#ffb3cc" stroke-width="1.5"/>
+        <rect x="47" y="68" width="10" height="8" rx="5" fill="#fff0f7" stroke="#ffb3cc" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <h1>¡Feliz Cumpleaños<br>Aleja! 🎂</h1>
+    <h2>💖 Hoy es tu día especial 💖</h2>
+    <div class="hero-msg">
+      Hola hermosa 🌸 Hoy el mundo es más lindo porque estás tú en él. ¡Esta página es solo para ti, disfrútala mucho! 🎀✨
+    </div>
+    <p class="scroll-hint">⬇ baja y juega ⬇</p>
+  </section>
+
+  <!-- ===== GAME: POP BALLOONS ===== -->
+  <section class="section" id="game-section">
+    <div class="stars">
+      <span class="star">⭐</span><span class="star">🌟</span><span class="star">✨</span>
+    </div>
+    <h2 class="section-title">🎈 Revienta los globos</h2>
+    <p class="section-sub">¡Toca todos los globos que puedas! 30 segundos</p>
+    <div id="score-bar">
+      <span>💖 Puntos: <span id="score-num">0</span></span>
+      <span>⏱ <span id="timer-num">30</span>s</span>
+    </div>
+    <div id="game-area"></div>
+    <div id="game-msg">¡Presiona Start para empezar!</div>
+    <button id="start-btn" onclick="startGame()">🎈 ¡Start! 🎈</button>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== MESSAGES ===== -->
+  <section class="section" id="messages-section">
+    <div class="stars">
+      <span class="star">💕</span><span class="star">🌸</span><span class="star">💕</span>
+    </div>
+    <h2 class="section-title">💌 Mensajes para ti</h2>
+    <p class="section-sub">Cositas que debes saber hoy ✨</p>
+    <div class="msg-cards" id="msg-cards">
+      <div class="msg-card"><div class="card-emoji">🌸</div><p><strong>Eres increíble</strong><br>No hay otra persona como tú en todo el universo. Cada cosa que haces, grande o pequeña, hace el mundo más bonito.</p></div>
+      <div class="msg-card"><div class="card-emoji">🎂</div><p><strong>Hoy te mereces todo</strong><br>Pastel, globos, abrazos, corazones, música, flores, brillo y mucho más. ¡Disfruta cada segundo!</p></div>
+      <div class="msg-card"><div class="card-emoji">💖</div><p><strong>Te quiero un montón</strong><br>Gracias por existir y ser tan especial en mi vida. ¡No tengo palabras suficientes! 🥺</p></div>
+      <div class="msg-card"><div class="card-emoji">🌟</div><p><strong>Que este año sea mágico</strong><br>Que todo lo que sueñas se vuelva realidad, que rías mucho y que brilles siempre ✨🦋</p></div>
+      <div class="msg-card"><div class="card-emoji">🐱</div><p><strong>Hello Kitty también te manda saludes</strong><br>Hasta los gatitos más tiernos del mundo saben que eres la más bonita del universo 🎀</p></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== CATCH THE KITTY ===== -->
+  <section class="section" id="catch-section">
+    <div class="stars">
+      <span class="star">🐱</span><span class="star">💜</span><span class="star">🐱</span>
+    </div>
+    <h2 class="section-title">🐾 Atrapa al gatito</h2>
+    <p class="section-sub">¡Toca al gatito lo más rápido que puedas!</p>
+    <div id="catch-score">🐾 Atrapados: <span id="catch-num">0</span></div>
+    <div id="catch-area">
+      <div id="catch-kitty">🐱</div>
+    </div>
+    <div id="catch-msg">¡Toca al gatito!</div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== WISH WELL ===== -->
+  <section class="section" id="wish-section">
+    <div class="stars">
+      <span class="star">🌙</span><span class="star">⭐</span><span class="star">🌙</span>
+    </div>
+    <h2 class="section-title">🌠 Pide un deseo</h2>
+    <p class="section-sub">Escribe un deseo para Aleja en su cumpleaños 💫</p>
+    <div id="wish-box">
+      <textarea id="wish-input" rows="3" placeholder="Escribe tu deseo aquí con mucho amor... 💖"></textarea>
+      <br>
+      <button id="wish-btn" onclick="addWish()">💫 Enviar deseo 💫</button>
+    </div>
+    <div id="wish-display"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== FINAL ===== -->
+  <section class="section" id="count-section">
+    <div id="kitty-big">🎀</div>
+    <p class="birthday-text">¡Feliz Cumple<br>Aleja! 🎂🎉</p>
+    <div class="hero-msg" style="margin-bottom:24px;">
+      Que este día sea tan hermoso como tú eres. ¡Te mando todo el amor del mundo! 💖🌸✨
+    </div>
+    <button class="confetti-btn" onclick="launchConfetti()">🎉 ¡Lanzar confetti! 🎉</button>
+  </section>
+
+  <footer>
+    <p>Con todo el amor del mundo 💖</p>
+    <small>Hecho especialmente para Aleja 🎀 · ¡Feliz Cumpleaños! 🎂</small>
+  </footer>
+</div>
+
+<script>
+// ===== FLOATING HEARTS =====
+const heartEmojis = ['💖','💗','💕','🌸','✨','💝','🌷','🎀','💞','🌺'];
+const bg = document.getElementById('hearts-bg');
+function spawnHeart(){
+  const el = document.createElement('div');
+  el.className = 'float-heart';
+  el.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  el.style.left = Math.random()*100+'%';
+  el.style.fontSize = (14+Math.random()*18)+'px';
+  const dur = 5+Math.random()*8;
+  el.style.animationDuration = dur+'s';
+  el.style.animationDelay = (Math.random()*2)+'s';
+  bg.appendChild(el);
+  setTimeout(()=>el.remove(), (dur+2)*1000);
+}
+setInterval(spawnHeart, 600);
+for(let i=0;i<8;i++) setTimeout(spawnHeart, i*300);
+
+// ===== BALLOON GAME =====
+let score=0, timeLeft=30, gameRunning=false, gameInterval=null, timerInterval=null;
+const balloonColors = [
+  {body:'#ff85b3',shine:'#ffb3cc'},{body:'#e8b4ff',shine:'#f3d6ff'},
+  {body:'#ff4d88',shine:'#ff85b3'},{body:'#c77dff',shine:'#e8b4ff'},
+  {body:'#ffb3cc',shine:'#ffd6e7'},{body:'#7ec8e3',shine:'#b3e0f0'}
+];
+const gameMessages = ['¡Bien!','¡Genial!','¡Wow!','¡Bum!','¡Sí!','¡Boom!','💥','✨','💖'];
+
+function makeBalloonSVG(c){
+  return `<svg viewBox="0 0 54 66" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="27" cy="30" rx="22" ry="26" fill="${c.body}"/>
+    <ellipse cx="21" cy="20" rx="7" ry="10" fill="${c.shine}" opacity="0.5"/>
+    <polygon points="24,56 30,56 27,64" fill="${c.body}"/>
+    <line x1="27" y1="64" x2="27" y2="64" stroke="#bbb" stroke-width="1"/>
+  </svg>`;
+}
+
+function spawnBalloon(){
+  if(!gameRunning) return;
+  const area = document.getElementById('game-area');
+  const el = document.createElement('div');
+  el.className = 'balloon';
+  const c = balloonColors[Math.floor(Math.random()*balloonColors.length)];
+  el.innerHTML = makeBalloonSVG(c) + '<div class="str"></div>';
+  const maxX = area.offsetWidth - 60;
+  el.style.left = (10+Math.random()*maxX)+'px';
+  el.style.bottom = '-80px';
+  const dur = 2.5+Math.random()*2.5;
+  el.style.animationDuration = dur+'s';
+  el.onclick = function(){
+    if(el.classList.contains('pop')) return;
+    el.classList.add('pop');
+    score++;
+    document.getElementById('score-num').textContent = score;
+    const msgs = gameMessages;
+    const msg = document.getElementById('game-msg');
+    msg.textContent = msgs[Math.floor(Math.random()*msgs.length)];
+    spawnParticles(parseInt(el.style.left)+27, area.offsetHeight - parseInt(el.style.bottom||'0') - 30, c.body);
+    setTimeout(()=>el.remove(), 400);
+  };
+  area.appendChild(el);
+  setTimeout(()=>{if(el.parentNode) el.remove();}, dur*1000+500);
+}
+
+function spawnParticles(x,y,color){
+  const area = document.getElementById('game-area');
+  for(let i=0;i<6;i++){
+    const p = document.createElement('div');
+    p.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:8px;height:8px;border-radius:50%;background:${color};pointer-events:none;z-index:10;transition:transform 0.5s ease-out,opacity 0.5s ease-out;`;
+    area.appendChild(p);
+    const angle = (i/6)*Math.PI*2;
+    const dist = 30+Math.random()*30;
+    setTimeout(()=>{
+      p.style.transform = `translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px)`;
+      p.style.opacity='0';
+    },10);
+    setTimeout(()=>p.remove(),600);
+  }
+}
+
+function startGame(){
+  if(gameRunning) return;
+  score=0; timeLeft=30; gameRunning=true;
+  document.getElementById('score-num').textContent='0';
+  document.getElementById('timer-num').textContent='30';
+  document.getElementById('game-msg').textContent='¡Revienta los globos! 💥';
+  document.getElementById('start-btn').textContent='¡Jugando! 🎈';
+  document.getElementById('start-btn').disabled=true;
+  document.getElementById('game-area').innerHTML='';
+  gameInterval = setInterval(spawnBalloon, 700);
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    document.getElementById('timer-num').textContent=timeLeft;
+    if(timeLeft<=0){
+      clearInterval(gameInterval); clearInterval(timerInterval);
+      gameRunning=false;
+      document.getElementById('game-area').innerHTML='';
+      const msgs = score>20?'¡Increíble Aleja! 🏆':score>10?'¡Muy bien! 🎉':'¡Sigue practicando! 💖';
+      document.getElementById('game-msg').textContent = `¡Fin! Reventaste ${score} globos 💖 ${msgs}`;
+      document.getElementById('start-btn').textContent='🎈 Jugar de nuevo 🎈';
+      document.getElementById('start-btn').disabled=false;
+    }
+  },1000);
+}
+
+// ===== MESSAGE SCROLL ANIMATION =====
+const cards = document.querySelectorAll('.msg-card');
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*120);
+    }
+  });
+},{threshold:0.15});
+cards.forEach(c=>obs.observe(c));
+
+// ===== CATCH THE KITTY =====
+let catchScore=0;
+const kittyEmojis=['🐱','😺','😸','🐾','😻','🐈'];
+const kitty = document.getElementById('catch-kitty');
+function moveKitty(){
+  const area = document.getElementById('catch-area');
+  const maxX = area.offsetWidth - 60;
+  const maxY = area.offsetHeight - 60;
+  kitty.style.left = (10+Math.random()*maxX)+'px';
+  kitty.style.top = (10+Math.random()*maxY)+'px';
+  kitty.textContent = kittyEmojis[Math.floor(Math.random()*kittyEmojis.length)];
+}
+kitty.onclick = function(){
+  catchScore++;
+  document.getElementById('catch-num').textContent=catchScore;
+  const msgs = ['¡Lo atrapaste! 🐾','¡Miau! 😺','¡Muy rápida! ⚡','¡Increíble! 💖','¡Sigue! 🐱'];
+  document.getElementById('catch-msg').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+  moveKitty();
+};
+moveKitty();
+setInterval(moveKitty,1800);
+
+// ===== WISH WELL =====
+const wishEmojis=['🌸','💖','✨','🎀','🌟','💫','🌷','🦋'];
+function addWish(){
+  const input = document.getElementById('wish-input');
+  const text = input.value.trim();
+  if(!text) return;
+  const display = document.getElementById('wish-display');
+  const emoji = wishEmojis[Math.floor(Math.random()*wishEmojis.length)];
+  const bubble = document.createElement('div');
+  bubble.className='wish-bubble';
+  bubble.innerHTML=`<span style="font-size:1.4rem">${emoji}</span><span>${text}</span>`;
+  display.prepend(bubble);
+  input.value='';
+}
+document.getElementById('wish-input').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addWish();}
+});
+
+// ===== CONFETTI =====
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+let particles=[];
+const confettiColors=['#ff85b3','#e8b4ff','#ffb3cc','#c77dff','#ff4d88','#ffd6e7','#fff0f7','#ffee99'];
+
+function launchConfetti(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  particles=[];
+  for(let i=0;i<180;i++){
+    particles.push({
+      x:Math.random()*canvas.width,
+      y:-20-Math.random()*200,
+      w:6+Math.random()*10,
+      h:4+Math.random()*6,
+      color:confettiColors[Math.floor(Math.random()*confettiColors.length)],
+      vx:(Math.random()-0.5)*4,
+      vy:2+Math.random()*4,
+      rot:Math.random()*360,
+      vr:(Math.random()-0.5)*6,
+      life:1
+    });
+  }
+  animConfetti();
+}
+
+function animConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  let alive=false;
+  for(const p of particles){
+    p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+    if(p.y>canvas.height) p.life=0;
+    if(p.life>0){
+      alive=true;
+      ctx.save();
+      ctx.globalAlpha=p.life;
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    }
+  }
+  if(alive) requestAnimationFrame(animConfetti);
+  else ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+</script>
+</body>
+</html>
